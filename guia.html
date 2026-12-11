@@ -250,6 +250,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 14px; display
           <div><small>Nascimento</small>Nasceu um bezerro da vaca 7, já curei o umbigo. O número dele é 152.</div>
           <div><small>Brinco numa cria que já nasceu</small>Coloquei o brinco 24 no bezerro da vaca 64.</div>
           <div><small>Morte</small>A vaca 50 morreu, picada de cobra.</div>
+          <div><small>Natimorto</small>A vaca 40 pariu, mas o bezerro nasceu morto.</div>
           <div><small>Descarte</small>Vaca 154 pro descarte, está vazia. / Tira a 154 do descarte.</div>
           <div><small>Pesagem de um animal</small>Pesei a novilha 24 com 320 kg e a vaca 10 com 410.</div>
           <div><small>Mudança de pasto</small>Passei 30 vacas do pasto 2 pro pasto 5. / Leva a 12 e a 15 pro piquete 3.</div>
@@ -325,9 +326,10 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 14px; display
         <div class="say">
           <div><small>Cobertura</small>Cobri a vaca 12 com o touro 3. / Inseminei a vaca 20.</div>
           <div><small>Diagnóstico de prenhez</small>A vaca 12 deu prenha no toque.</div>
+          <div><small>Aborto</small>A vaca 12 abortou.</div>
           <div><small>Suplementação</small>Coloquei 200 kg de sal mineral no pasto 4.</div>
         </div>
-        <p>O parto continua sendo o nascimento da cria; ele fecha o ciclo da matriz.</p>
+        <p>O parto continua sendo o nascimento da cria; ele fecha o ciclo da matriz. O natimorto fica gravado como cria morta ligada à mãe, e o aborto como toque vazia. Os dois contam como perda de cria da vaca.</p>
 
         <h3>Leite</h3>
         <div class="say">
@@ -417,6 +419,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 14px; display
           <li><b>Agenda e documentos (7h40):</b> compromissos e documentos (CAR, licenças, seguros, GTA…) perto de vencer. Cada vencimento é avisado uma vez; renovar a data zera o aviso.</li>
           <li><b>Fechamento do mês (dia 1, 7h45):</b> relatório mensal com financeiro, inventário, rebanho e produção, enviado a gestor e gerente e guardado em Relatórios.</li>
           <li><b>Conferência da semana (segunda, 7h50):</b> lista de pendências, só quando há alguma. No último dia do mês, às 16h, vem o lembrete do fechamento.</li>
+          <li><b>⚠️ Candidata a descarte:</b> na 2ª perda de cria da mesma vaca (natimorto ou aborto), gestor e gerente recebem o aviso na hora. O relatório da semana traz quantas vacas são candidatas e quantas já estão separadas para abate.</li>
           <li><b>Conferir valor:</b> quando um funcionário diz um valor em R$, ele fica gravado e vira um alerta para o gestor conferir. O funcionário não vê valores nas respostas.</li>
         </ul>
         <p>Alertas e relatórios só chegam para gestores e gerentes ativos que já mandaram pelo menos uma mensagem ao bot.</p>
@@ -433,6 +436,14 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 14px; display
           <li><b class="ui">Itens com mais ocorrências</b>: as máquinas, os animais e os insumos mais citados.</li>
           <li>Os alertas abertos e o último relatório, com o link <b class="ui">Ver todos</b>.</li>
         </ul>
+        <h3>Candidatas a descarte</h3>
+        <ul>
+          <li>O sistema aponta as vacas que valem a pena olhar para descarte, cada uma com o motivo: <b>perdas de cria</b> (2 ou mais natimortos ou abortos), <b>vazia</b> no último toque e <b>sem parir</b> (fêmea com 24 meses ou mais sem cria há mais de 12 meses).</li>
+          <li>Use os filtros <b class="ui">Perdas de cria</b>, <b class="ui">Vazia</b> e <b class="ui">Sem parir</b> para ver um motivo só.</li>
+          <li><b class="ui">Separar para abate</b> marca a vaca como descarte, com o motivo já sugerido (dá para trocar). Ela sai da lista e aparece no Rebanho, no filtro <b class="ui">Só descarte</b>.</li>
+          <li>O gestor muda os critérios em <b class="ui">Critérios</b>: meses sem parir, idade mínima e quantas perdas de cria contam.</li>
+        </ul>
+        <figure class="shot"><img src="img/candidatas-descarte.jpg" alt="Card Candidatas a descarte no Painel com vacas, motivos e o botão Separar para abate" loading="lazy"><figcaption>Candidatas a descarte no Painel. Dados de exemplo.</figcaption></figure>
         <p>No menu, um número ao lado de Maquinário, Infraestrutura, Insumos, Alertas e Áudios avisa que há algo pedindo atenção.</p>
         <h3>Clima e previsão de 15 dias</h3>
         <ul>
@@ -463,7 +474,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 14px; display
           <li><b>No alto:</b> nascimentos na semana e no mês, mortes no mês e no ano, animais vivos.</li>
           <li><b>Quadros por categoria</b> (touro, matriz, novilha, bezerro, bezerra, sem categoria, descarte): clique para filtrar a lista.</li>
           <li><b>Gráficos</b> de crias por faixa de idade e de nascimentos e mortes por mês.</li>
-          <li><b>Matrizes sem cria nos últimos 12 meses:</b> fêmeas com mais de 2 anos que não pariram no último ano.</li>
+          <li><b>Matrizes sem cria:</b> fêmeas adultas que não pariram no período. O padrão é 24 meses de idade e 12 meses sem parir, e o gestor muda esses números no Painel, em <a href="#painel">Candidatas a descarte &gt; Critérios</a>.</li>
           <li><b>Pastos:</b> quantos animais há em cada pasto. Clique num pasto para filtrar a lista; cadastre, renomeie ou desative pastos ali mesmo.</li>
           <li><b>Cadastrar animal:</b> brinco ou nome, categoria, sexo, mãe e nascimento (marque <b class="ui">Data aproximada</b> se não souber o dia).</li>
           <li><b>Lista:</b> filtre por situação (vivos, mortos, vendidos), categoria, descarte e pasto, ou busque pelo brinco. A lista mostra raça, pasto, último peso e a etiqueta de carência.</li>
@@ -742,7 +753,7 @@ footer { padding-block: 32px 56px; color: var(--muted); font-size: 14px; display
             <tr><td>Categorias de animal</td><td>Touro, matriz, novilha, bezerro, bezerra, com sexo e plural.</td></tr>
             <tr><td>Tipos de máquina</td><td>Trator, caminhão, implemento… com palavras que ajudam o bot a reconhecer.</td></tr>
             <tr><td>Tipos de instalação</td><td>Cerca, curral, bebedouro, poço, bomba, estrada… com palavras que ajudam o bot a reconhecer pelo nome.</td></tr>
-            <tr><td>Motivos de descarte</td><td>Vazia, idade, mastite e outros.</td></tr>
+            <tr><td>Motivos de descarte</td><td>Vazia, natimorto ou aborto repetido, idade, mastite e outros.</td></tr>
             <tr><td>Categorias de insumo</td><td>Ração, sal, semente, adubo, defensivo, remédio, combustível, peça, com palavras que ajudam a escolher a categoria pelo nome.</td></tr>
             <tr><td>Categorias financeiras</td><td>As categorias do <a href="#financeiro">Financeiro</a>. Cada uma é de despesa ou de receita; fixa ou variável entra no resultado. As palavras-chave ajudam a escolher a categoria pela descrição (“luz” vira Energia).</td></tr>
             <tr><td>Unidades de insumo</td><td>Litro, kg, saco, unidade, com os sinônimos que a equipe fala.</td></tr>
